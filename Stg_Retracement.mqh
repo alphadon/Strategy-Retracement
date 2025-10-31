@@ -115,6 +115,23 @@ struct Stg_Retracement_Params_Defaults : StgParams {
 };
 
 struct Retracement_BarOHLC : public BarOHLC {
+  // Constructors (MetaEditor 5370+ deprecation fix).
+  Retracement_BarOHLC() : BarOHLC() {}
+  Retracement_BarOHLC(const BarOHLC &_ohlc) : BarOHLC() {
+    open = _ohlc.open;
+    high = _ohlc.high;
+    low = _ohlc.low;
+    close = _ohlc.close;
+    time = _ohlc.time;
+  }
+  // Assignment operator for MetaEditor 5370+ compatibility.
+  void operator=(const BarOHLC &_ohlc) {
+    open = _ohlc.open;
+    high = _ohlc.high;
+    low = _ohlc.low;
+    close = _ohlc.close;
+    time = _ohlc.time;
+  }
   bool GetLevels(ENUM_PP_TYPE _type, ENUM_APPLIED_PRICE _ap, double &_pp, double &_r1, double &_r2, double &_r3,
                  double &_r4, double &_s1, double &_s2, double &_s3, double &_s4) {
     double _range = GetRange();
